@@ -100,6 +100,18 @@
       "promoted": false,
       "reason": "only 15 of the 28 days needed have been published since the current model was trained",
       "new_version": null
+    },
+    {
+      "decided_at": "2026-12-06T20:37:12+00:00",
+      "current_version": "20261113T215929Z",
+      "window_start": "2026-11-09",
+      "window_end": "2026-11-30",
+      "days": 22,
+      "current_mape": 2.0321,
+      "retrained_mape": 2.0916,
+      "promoted": false,
+      "reason": "only 22 of the 28 days needed have been published since the current model was trained",
+      "new_version": null
     }
   ]
 }
