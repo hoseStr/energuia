@@ -1,5 +1,5 @@
 {
-  "current": "20261113T215929Z",
+  "current": "20261214T034947Z",
   "models": [
     {
       "version": "20261113T215929Z",
@@ -74,6 +74,80 @@
           }
         }
       }
+    },
+    {
+      "version": "20261214T034947Z",
+      "file": "lightgbm-20261214T034947Z.txt",
+      "sha256": "d6432f0fce7c8997c98f4a7de16dd72b38661903b4818e219a6b51a988e9c172",
+      "trained_at": "2026-12-14T03:49:47+00:00",
+      "commit": "dad2cbdf824743cbde306eeb28c647f6808fe28a",
+      "dirty": false,
+      "data": {
+        "first_target_day": "2016-12-08",
+        "last_target_day": "2026-12-07",
+        "rows": 87648,
+        "demand_last_day": "2026-12-07",
+        "generation_last_day": "2026-12-09",
+        "fingerprint": "85ea3b5aacf6a899"
+      },
+      "model": {
+        "params": {
+          "objective": "regression_l1",
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "min_data_in_leaf": 50,
+          "seed": 0,
+          "deterministic": true,
+          "force_row_wise": true,
+          "verbose": -1
+        },
+        "rounds": 200,
+        "train_years": 10,
+        "horizon_days": 1,
+        "lag_days": 5,
+        "generation_lag_days": 3,
+        "features": [
+          "hour",
+          "weekday",
+          "day_type",
+          "is_holiday",
+          "holiday_eve",
+          "after_holiday",
+          "day_of_year",
+          "profile_shape",
+          "same_type_days",
+          "same_weekday_last",
+          "same_weekday_mean",
+          "same_weekday_mismatch",
+          "week_level",
+          "window_holidays",
+          "demand_last_day_dev",
+          "demand_last_hour_dev",
+          "generation_last_day_dev",
+          "generation_last_hour_dev",
+          "generation_prev_day_dev",
+          "generation_prev_hour_dev"
+        ]
+      },
+      "backtest": {
+        "start": "2025-12-01",
+        "end": "2026-11-30",
+        "folds": 12,
+        "metrics": {
+          "seasonal-naive": {
+            "mae": 340989.8589,
+            "mape": 3.4041
+          },
+          "moving-average": {
+            "mae": 312079.3808,
+            "mape": 3.1312
+          },
+          "lightgbm": {
+            "mae": 197449.3668,
+            "mape": 1.976
+          }
+        }
+      }
     }
   ],
   "decisions": [
@@ -112,6 +186,18 @@
       "promoted": false,
       "reason": "only 22 of the 28 days needed have been published since the current model was trained",
       "new_version": null
+    },
+    {
+      "decided_at": "2026-12-14T03:49:47+00:00",
+      "current_version": "20261113T215929Z",
+      "window_start": "2026-11-09",
+      "window_end": "2026-12-07",
+      "days": 29,
+      "current_mape": 2.1137,
+      "retrained_mape": 2.1058,
+      "promoted": true,
+      "reason": "models retrained every week beat the current model over those days",
+      "new_version": "20261214T034947Z"
     }
   ]
 }
