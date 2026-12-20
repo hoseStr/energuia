@@ -198,6 +198,18 @@
       "promoted": true,
       "reason": "models retrained every week beat the current model over those days",
       "new_version": "20261214T034947Z"
+    },
+    {
+      "decided_at": "2026-12-20T17:22:47+00:00",
+      "current_version": "20261214T034947Z",
+      "window_start": "2026-12-08",
+      "window_end": "2026-12-14",
+      "days": 7,
+      "current_mape": 1.0634,
+      "retrained_mape": 1.152,
+      "promoted": false,
+      "reason": "only 7 of the 28 days needed have been published since the current model was trained",
+      "new_version": null
     }
   ]
 }
